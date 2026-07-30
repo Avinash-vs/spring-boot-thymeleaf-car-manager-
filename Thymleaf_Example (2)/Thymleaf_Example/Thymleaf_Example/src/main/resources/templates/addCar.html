@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Car Form</title>
+</head>
+<body>
+
+    <h1>Car Info</h1>
+
+    <!-- RESPONSE SECTION (Hidden until 'savedCar' is sent back)  -->
+
+    <div th:if="${savedCar != null}" style="color: green; border: 1px solid green; padding: 10px; margin-bottom: 20px;">
+        <h3>Successfully Saved!</h3>
+    </div>
+    
+    <div th:if="${errorMessage != null}" style="color: red; border: 1px solid red; padding: 10px; margin-bottom: 20px;">
+        <h3 th:text="${errorMessage}"></h3>
+    </div>
+
+    <!-- REQUEST SECTION (Your exact form)        
+                    -->
+    <form th:action="@{/save}" th:object="${carInfo}" method="post">
+
+		Car_Id:
+		<Input type="number" th:field="*{Id}" />
+		<br><br>
+		
+        Brand:
+        <input type="text" th:field="*{brand}" />
+        <br><br>
+
+        Color:
+        <input type="text" th:field="*{color}" />
+        <br><br>
+
+        Price:
+        <input type="number" th:field="*{price}" />
+        <br><br>
+
+        <input type="submit" value="Save">
+
+    </form>
+
+</body>
+</html>

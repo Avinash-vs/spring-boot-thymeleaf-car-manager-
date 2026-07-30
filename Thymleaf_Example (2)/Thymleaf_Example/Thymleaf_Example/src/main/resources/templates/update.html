@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Update Car</title>
+</head>
+<body>
+
+    <h1>Update Car Info</h1>
+
+    <!-- SUCCESS RESPONSE SECTION -->
+    <div th:if="${updatedCar != null}" style="color: green; border: 1px solid green; padding: 10px; margin-bottom: 20px;">
+        <h3 style="margin-top: 0;">Successfully Updated!</h3>
+    </div>
+    
+    <!-- ERROR RESPONSE SECTION (Fixed condition and color) -->
+    <div th:if="${errorMessage != null}" style="color: red; border: 1px solid red; background-color: #ffe6e6; padding: 10px; margin-bottom: 20px;">
+        <h3 style="margin-top: 0;" th:text="${errorMessage}"></h3>
+    </div>
+
+    <!-- UPDATE FORM -->
+    <form th:action="@{/processUpdate}" th:object="${carInfo}" method="post">
+
+        Car_id:
+        <!-- Made this readonly so users cannot break your database! -->
+        <input type="number" th:field="*{id}" readonly="readonly" style="background-color: #e9ecef;" />
+        <br><br>
+		
+        Brand:
+        <input type="text" th:field="*{brand}" />
+        <br><br>
+
+        Color:
+        <input type="text" th:field="*{color}" />
+        <br><br>
+
+        Price:
+        <input type="number" th:field="*{price}" />
+        <br><br>
+
+        <input type="submit" value="Update Car">
+
+    </form>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>All Cars</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 50%;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Car Inventory</h1>
+
+    <!-- Link to go back to the insert form -->
+    <a th:href="@{/}">+ Add New Car</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Car ID</th>
+                <th>Brand</th>
+                <th>Color</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- The loop: 'car' is the variable name, 'carList' is what we send from Java -->
+            <tr th:each="car : ${carList}">
+                <td th:text="${car.id}"></td>
+                <td th:text="${car.brand}"></td>
+                <td th:text="${car.color}"></td>
+                <td th:text="${car.price}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

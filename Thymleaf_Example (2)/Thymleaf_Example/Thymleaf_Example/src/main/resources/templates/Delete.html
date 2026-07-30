@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Delete Car</title>
+</head>
+<body>
+
+    <h1>Delete Car Info</h1>
+
+    <!-- SUCCESS RESPONSE SECTION -->
+    <div th:if="${successMessage != null}" style="color: green; border: 1px solid green; padding: 10px; margin-bottom: 20px;">
+        <h3 style="margin-top: 0;" th:text="${successfully deleted}"></h3>
+    </div>
+    
+    <!-- ERROR RESPONSE SECTION -->
+    <div th:if="${errorMessage != null}" style="color: red; border: 1px solid red; background-color: #ffe6e6; padding: 10px; margin-bottom: 20px;">
+        <h3 style="margin-top: 0;" th:text="${errorMessage}"></h3>
+    </div>
+
+    <form th:action="@{/processDelete}" method="post">
+
+        Enter Car_id to Delete:
+        <input type="number" name="id" required="required" />
+        <br><br>
+
+        <input type="submit" value="Delete Car" style="background-color: #dc3545; color: white; border: none; padding: 8px 16px; cursor: pointer;">
+
+    </form>
+    
+    <br><br>
+  
+
+</body>
+</html>
